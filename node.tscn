@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://drwdkpxa5wyjx"]
+
+[ext_resource type="Texture2D" uid="uid://b5tau6cajhq0g" path="res://assets/images/1.png" id="1_e2u21"]
+[ext_resource type="Texture2D" uid="uid://cgmny7k3cfyqq" path="res://assets/images/2.png" id="2_bss38"]
+[ext_resource type="Texture2D" uid="uid://di55bog6ueb52" path="res://assets/images/3.png" id="3_tda05"]
+[ext_resource type="Texture2D" uid="uid://bdoohxgdhapuv" path="res://assets/images/4.png" id="4_qn3nj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wp5od"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_e2u21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_bss38")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tda05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qn3nj")
+}],
+"loop": 1,
+"name": &"Working",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_e2u21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_bss38")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tda05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qn3nj")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="Player" type="Node" unique_id=1161386366]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=908711720]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=866899941]
+position = Vector2(-105.62501, -212.1113)
+scale = Vector2(0.17936197, 0.17936197)
+sprite_frames = SubResource("SpriteFrames_wp5od")
+animation = &"Working"
+frame_progress = 0.98965883
