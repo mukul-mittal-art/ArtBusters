@@ -56,10 +56,8 @@ scale = Vector2(0.11662542, 0.11662542)
 sprite_frames = SubResource("SpriteFrames_wp5od")
 animation = &"Working"
 autoplay = "Working"
+frame_progress = 0.50909525
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=383428396]
 position = Vector2(-85, -102)
 shape = SubResource("CapsuleShape2D_wp5od")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=794258265]
-position = Vector2(352, -230)

@@ -2,12 +2,15 @@
 
 [ext_resource type="Texture2D" uid="uid://cdletyyp52ouv" path="res://assets/images/backs1-frame0.png" id="1_5vw27"]
 [ext_resource type="PackedScene" uid="uid://dqtowt1t8agpu" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://p3bhp4sb6iaa" path="res://parallax_2d.gd" id="1_kek77"]
 [ext_resource type="Texture2D" uid="uid://g2ebpr4vkkx6" path="res://assets/images/ground-spritesheet.png" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://dl1svykjd44mo" path="res://assets/images/backs2-frame0.png" id="2_kek77"]
 [ext_resource type="Texture2D" uid="uid://db6r6v8agacki" path="res://assets/images/backs3-frame0.png" id="3_4c57u"]
 [ext_resource type="Texture2D" uid="uid://c8vsnkse5tq4s" path="res://assets/images/backs4-frame0.png" id="4_efxa6"]
 [ext_resource type="Texture2D" uid="uid://brabtoot0h45o" path="res://assets/images/backs5-frame0.png" id="5_dg77c"]
 [ext_resource type="Texture2D" uid="uid://cr0oe2qw4lxlq" path="res://assets/images/backs-frame0.png" id="6_ycdy4"]
+[ext_resource type="Script" uid="uid://bjjyy4viowrbx" path="res://parallax_2d_2.gd" id="9_4c57u"]
+[ext_resource type="Script" uid="uid://ceerwjobd0sjv" path="res://camera.gd" id="11_efxa6"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_k56px"]
 animations = [{
@@ -72,33 +75,44 @@ size = Vector2(1923, 176)
 
 [node name="Main" type="Node2D" unique_id=1970204207]
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1917905002]
+[node name="Background" type="Parallax2D" parent="." unique_id=1640119758]
+script = ExtResource("1_kek77")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="StaticBody2D" unique_id=1817435236]
+[node name="StaticBody2D" type="StaticBody2D" parent="Background" unique_id=1917905002]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Background/StaticBody2D" unique_id=1817435236]
 position = Vector2(639.12506, 154.24998)
 scale = Vector2(1.5859271, 1.681)
 sprite_frames = SubResource("SpriteFrames_k56px")
 autoplay = "default"
 frame_progress = 0.33096796
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=971475398]
-position = Vector2(-356, 109)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/StaticBody2D" unique_id=971475398]
+position = Vector2(-356.00006, 109)
+scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_wp5od")
 
 [node name="CharacterBody2D" parent="." unique_id=492718274 instance=ExtResource("1_ig7tw")]
 position = Vector2(277, 543)
 
-[node name="Ground" type="StaticBody2D" parent="." unique_id=290948450]
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=2106902364]
+position = Vector2(353, -217)
+script = ExtResource("11_efxa6")
+
+[node name="Ground" type="Parallax2D" parent="." unique_id=301782494]
+script = ExtResource("9_4c57u")
+
+[node name="Ground" type="StaticBody2D" parent="Ground" unique_id=290948450]
 position = Vector2(3, 9)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ground" unique_id=2006230565]
-position = Vector2(933.5009, 589.39996)
-scale = Vector2(0.46925047, 0.24699976)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ground/Ground" unique_id=2006230565]
+position = Vector2(933.5009, 602.5)
+scale = Vector2(0.46925047, 0.3124999)
 sprite_frames = SubResource("SpriteFrames_wp5od")
 animation = &"Ground"
 autoplay = "Ground"
 frame_progress = 0.19522913
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=997230017]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground" unique_id=997230017]
 position = Vector2(910.00183, 628.7999)
 shape = SubResource("RectangleShape2D_k56px")
