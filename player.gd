@@ -3,8 +3,10 @@ extends CharacterBody2D
 
 const SPEED = 800.0
 const JUMP_VELOCITY = -450.0
-var squeeze = Vector2(1.1, 0.5)
-var normalsize = Vector2(1, 1)
+var squeeze = Vector2(0.12, 0.117/2)
+var normalsize = Vector2(0.117, 0.117)
+var squeezecol = Vector2(1,0.32)
+var normalsizecol = Vector2(1,1)
 @onready  var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready  var collision: CollisionShape2D = $CollisionShape2D
 
@@ -30,7 +32,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 		
 	var scaling = squeeze if rightpress else normalsize
+	var scalingcol = squeezecol if rightpress else normalsizecol
 	if sprite: 
 		sprite.scale = scaling
 	if collision:
-		collision.scale = scaling
+		collision.scale = scalingcol

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cgmny7k3cfyqq" path="res://assets/images/2.png" id="2_sweqy"]
 [ext_resource type="Texture2D" uid="uid://di55bog6ueb52" path="res://assets/images/3.png" id="3_2hs0m"]
 [ext_resource type="Texture2D" uid="uid://bdoohxgdhapuv" path="res://assets/images/4.png" id="4_1jxqw"]
+[ext_resource type="Script" uid="uid://ceerwjobd0sjv" path="res://camera.gd" id="6_2hs0m"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wp5od"]
 animations = [{
@@ -61,3 +62,7 @@ frame_progress = 0.50909525
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=383428396]
 position = Vector2(-85, -102)
 shape = SubResource("CapsuleShape2D_wp5od")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2118812808]
+position = Vector2(353, -217)
+script = ExtResource("6_2hs0m")

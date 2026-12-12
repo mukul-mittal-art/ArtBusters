@@ -10,7 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://brabtoot0h45o" path="res://assets/images/backs5-frame0.png" id="5_dg77c"]
 [ext_resource type="Texture2D" uid="uid://cr0oe2qw4lxlq" path="res://assets/images/backs-frame0.png" id="6_ycdy4"]
 [ext_resource type="Script" uid="uid://bjjyy4viowrbx" path="res://parallax_2d_2.gd" id="9_4c57u"]
-[ext_resource type="Script" uid="uid://ceerwjobd0sjv" path="res://camera.gd" id="11_efxa6"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_k56px"]
 animations = [{
@@ -94,10 +93,6 @@ shape = SubResource("RectangleShape2D_wp5od")
 
 [node name="CharacterBody2D" parent="." unique_id=492718274 instance=ExtResource("1_ig7tw")]
 position = Vector2(277, 543)
-
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=2106902364]
-position = Vector2(353, -217)
-script = ExtResource("11_efxa6")
 
 [node name="Ground" type="Parallax2D" parent="." unique_id=301782494]
 script = ExtResource("9_4c57u")
