@@ -1,6 +1,7 @@
 extends Label
 
 var number:int = 0
+var speed:float= 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -8,4 +9,5 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	number +=1
-	text= "SCORE = " +str(number)
+	speed +=1 * delta
+	text= "SCORE = " +str(number) + "\nSPEED = " + str(speed)

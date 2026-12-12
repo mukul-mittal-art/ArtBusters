@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-const SPEED = 800.0
+var SPEED = 800.0
 const JUMP_VELOCITY = -450.0
 var squeeze = Vector2(0.18, 0.06)
 var normalsize = Vector2(0.117, 0.117)
@@ -11,6 +11,7 @@ var normalsizecol = Vector2(1,1)
 @onready  var collision: CollisionShape2D = $CollisionShape2D
 
 func _physics_process(delta: float) -> void:
+	SPEED += 0.25
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta

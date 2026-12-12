@@ -11,6 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://cr0oe2qw4lxlq" path="res://assets/images/backs-frame0.png" id="6_ycdy4"]
 [ext_resource type="Script" uid="uid://bbr2eh08jab5o" path="res://label.gd" id="8_efxa6"]
 [ext_resource type="Script" uid="uid://bjjyy4viowrbx" path="res://parallax_2d_2.gd" id="9_4c57u"]
+[ext_resource type="Texture2D" uid="uid://d0onmhe0c6u60" path="res://assets/images/cursor-frame0.png" id="9_dg77c"]
+[ext_resource type="Script" uid="uid://cj0cgo0no5xoq" path="res://spike1.gd" id="10_ycdy4"]
+[ext_resource type="Script" uid="uid://dofrexvj5dc2i" path="res://spike2.gd" id="11_w48qg"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_k56px"]
 animations = [{
@@ -40,6 +43,22 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wp5od"]
 size = Vector2(920, 1297)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dg77c"]
+radius = 3.6761475
+height = 31.171936
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ycdy4"]
+radius = 8.147736
+height = 31.171936
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w48qg"]
+radius = 2.3344421
+height = 31.171936
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vivmo"]
+radius = 7.6939087
+height = 31.171936
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h2yge"]
 atlas = ExtResource("2_0xm2m")
@@ -92,24 +111,58 @@ position = Vector2(-356.00006, 109)
 scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_wp5od")
 
-[node name="Label" type="Label" parent="Background/StaticBody2D/CollisionShape2D" unique_id=2059711653]
-offset_left = 1207.9999
-offset_top = -64.999985
-offset_right = 1368.4172
-offset_bottom = 12.000015
-theme_override_colors/font_color = Color(0.90588236, 0.9411765, 0.5764706, 1)
-theme_override_font_sizes/font_size = 55
-text = "score"
-script = ExtResource("8_efxa6")
+[node name="Spikes" type="Sprite2D" parent="Background" unique_id=71414134]
+position = Vector2(1101.0565, 544.03723)
+rotation = 0.47996554
+scale = Vector2(2.695442, 2.695442)
+texture = ExtResource("9_dg77c")
+
+[node name="Area2D" type="Area2D" parent="Background/Spikes" unique_id=1637831763]
+script = ExtResource("10_ycdy4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Spikes/Area2D" unique_id=520180964]
+position = Vector2(-6.5299935, -2.0535882)
+rotation = -0.49741885
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_dg77c")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Background/Spikes/Area2D" unique_id=96355471]
+position = Vector2(-0.07446563, 7.133525)
+rotation = -0.49741885
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_ycdy4")
+
+[node name="Spikes2" type="Sprite2D" parent="Background" unique_id=563059771]
+position = Vector2(1381, 524.00006)
+rotation = 0.47996554
+scale = Vector2(4.4070687, 4.4070687)
+texture = ExtResource("9_dg77c")
+
+[node name="Area2D" type="Area2D" parent="Background/Spikes2" unique_id=1038595043]
+scale = Vector2(0.99999994, 0.99999994)
+script = ExtResource("11_w48qg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Spikes2/Area2D" unique_id=469271088]
+position = Vector2(-7.982005, -4.0308375)
+rotation = -0.49741885
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_w48qg")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Background/Spikes2/Area2D" unique_id=815973125]
+position = Vector2(-2.4786303, 3.5925877)
+rotation = -0.49741885
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_vivmo")
 
 [node name="CharacterBody2D" parent="." unique_id=492718274 instance=ExtResource("1_ig7tw")]
 position = Vector2(277, 543)
 
 [node name="Ground" type="Parallax2D" parent="." unique_id=301782494]
+scroll_offset = Vector2(37, 48)
 script = ExtResource("9_4c57u")
 
 [node name="Ground" type="StaticBody2D" parent="Ground" unique_id=290948450]
-position = Vector2(3, 9)
+position = Vector2(3, -39)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ground/Ground" unique_id=2006230565]
 position = Vector2(933.5009, 602.5)
@@ -122,3 +175,15 @@ frame_progress = 0.19522913
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground" unique_id=997230017]
 position = Vector2(910.00183, 628.7999)
 shape = SubResource("RectangleShape2D_k56px")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=492888637]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=2059711653]
+offset_left = 30.0
+offset_top = 16.0
+offset_right = 190.41736
+offset_bottom = 93.0
+theme_override_colors/font_color = Color(0.90588236, 0.9411765, 0.5764706, 1)
+theme_override_font_sizes/font_size = 40
+text = "score"
+script = ExtResource("8_efxa6")
