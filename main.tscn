@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://c8vsnkse5tq4s" path="res://assets/images/backs4-frame0.png" id="4_efxa6"]
 [ext_resource type="Texture2D" uid="uid://brabtoot0h45o" path="res://assets/images/backs5-frame0.png" id="5_dg77c"]
 [ext_resource type="Texture2D" uid="uid://cr0oe2qw4lxlq" path="res://assets/images/backs-frame0.png" id="6_ycdy4"]
+[ext_resource type="Script" uid="uid://bbr2eh08jab5o" path="res://label.gd" id="8_efxa6"]
 [ext_resource type="Script" uid="uid://bjjyy4viowrbx" path="res://parallax_2d_2.gd" id="9_4c57u"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_k56px"]
@@ -90,6 +91,16 @@ frame_progress = 0.33096796
 position = Vector2(-356.00006, 109)
 scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_wp5od")
+
+[node name="Label" type="Label" parent="Background/StaticBody2D/CollisionShape2D" unique_id=2059711653]
+offset_left = 1207.9999
+offset_top = -64.999985
+offset_right = 1368.4172
+offset_bottom = 12.000015
+theme_override_colors/font_color = Color(0.90588236, 0.9411765, 0.5764706, 1)
+theme_override_font_sizes/font_size = 55
+text = "score"
+script = ExtResource("8_efxa6")
 
 [node name="CharacterBody2D" parent="." unique_id=492718274 instance=ExtResource("1_ig7tw")]
 position = Vector2(277, 543)

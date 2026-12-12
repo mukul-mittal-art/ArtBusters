@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 const SPEED = 800.0
 const JUMP_VELOCITY = -450.0
-var squeeze = Vector2(0.12, 0.117/2)
+var squeeze = Vector2(0.18, 0.06)
 var normalsize = Vector2(0.117, 0.117)
 var squeezecol = Vector2(1,0.32)
 var normalsizecol = Vector2(1,1)
