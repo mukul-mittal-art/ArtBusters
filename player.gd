@@ -2,7 +2,6 @@ extends CharacterBody2D
 
 
 var SPEED = 800.0
-const JUMP_VELOCITY = -450.0
 var squeeze = Vector2(0.18, 0.06)
 var normalsize = Vector2(0.117, 0.117)
 var squeezecol = Vector2(1,0.32)
@@ -12,6 +11,13 @@ var normalsizecol = Vector2(1,1)
 
 func _physics_process(delta: float) -> void:
 	SPEED += 0.25
+	var JUMP: int = randi_range(-450,-650)
+	if SPEED<1120:
+		SPEED += 0.25
+	else:
+		SPEED= 1500
+		JUMP = randi_range(-300, -450)
+		
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -22,19 +28,23 @@ func _physics_process(delta: float) -> void:
 	var middlepress := Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE)
 	
 	# Handle jump.
-	if leftpress and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+	if rightpress and is_on_floor():
+		velocity.y = JUMP
 		
-	if middlepress:
+	if leftpress:
 		velocity.x = SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
 	move_and_slide()
 		
-	var scaling = squeeze if rightpress else normalsize
-	var scalingcol = squeezecol if rightpress else normalsizecol
+	var scaling = squeeze if middlepress else normalsize
+	var scalingcol = squeezecol if middlepress else normalsizecol
 	if sprite: 
 		sprite.scale = scaling
 	if collision:
 		collision.scale = scalingcol
+	if leftpress:
+		leftpress 
+	else:
+		get_tree().reload_current_scene()

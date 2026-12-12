@@ -133,7 +133,7 @@ scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("CapsuleShape2D_ycdy4")
 
 [node name="Spikes2" type="Sprite2D" parent="Background" unique_id=563059771]
-position = Vector2(1381, 524.00006)
+position = Vector2(1394, 564)
 rotation = 0.47996554
 scale = Vector2(4.4070687, 4.4070687)
 texture = ExtResource("9_dg77c")
@@ -172,6 +172,15 @@ animation = &"Ground"
 autoplay = "Ground"
 frame_progress = 0.19522913
 
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Ground/Ground" unique_id=677315097]
+position = Vector2(933.501, 722.50006)
+rotation = -3.1415927
+scale = Vector2(0.46925047, 0.3124999)
+sprite_frames = SubResource("SpriteFrames_wp5od")
+animation = &"Ground"
+autoplay = "Ground"
+frame_progress = 0.19522913
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground" unique_id=997230017]
 position = Vector2(910.00183, 628.7999)
 shape = SubResource("RectangleShape2D_k56px")
@@ -185,5 +194,6 @@ offset_right = 190.41736
 offset_bottom = 93.0
 theme_override_colors/font_color = Color(0.90588236, 0.9411765, 0.5764706, 1)
 theme_override_font_sizes/font_size = 40
-text = "score"
+text = "SCORE = 0
+SPEED = 0"
 script = ExtResource("8_efxa6")

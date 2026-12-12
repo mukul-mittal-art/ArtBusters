@@ -9,5 +9,9 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	number +=1
-	speed +=1 * delta
+	if speed < 11:
+		speed +=1 * delta
+	else:
+		speed=11
+
 	text= "SCORE = " +str(number) + "\nSPEED = " + str(speed)
